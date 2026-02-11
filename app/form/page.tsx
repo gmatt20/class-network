@@ -1,7 +1,9 @@
+import LinkedInsForm from "@/components/form";
+
 export default function Form() {
   return (
-    <div className="flex items-center justify-center h-full w-full">
-      <div className="flex items-center justify-center flex-col">Form Page</div>
+    <div className="bg-background flex items-center justify-center h-full w-full">
+      <LinkedInsForm />
     </div>
   );
 }

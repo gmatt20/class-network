@@ -19,7 +19,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${figtreeSans.variable} antialiased h-screen w-screen`}>
+      <body
+        className={`bg-white ${figtreeSans.variable} antialiased h-screen w-screen`}
+      >
         {children}
       </body>
     </html>
