@@ -32,6 +32,12 @@ export default async function AdminPage() {
                 </p>
               </div>
             </div>
+            <Link href="/admin/sections/new">
+              <Button size="lg">
+                <Plus className="mr-2 h-5 w-5" />
+                Create Section
+              </Button>
+            </Link>
           </div>
 
           {/* Stats Cards */}
@@ -92,7 +98,7 @@ export default async function AdminPage() {
             <h2 className="text-2xl font-bold mb-4">Active Sections</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {activeSections.map((section) => (
-                <SectionCard key={section.id} section={section} />
+                <SectionCard key={section.id} section={section} showEditButton={true} />
               ))}
             </div>
             {activeSections.length === 0 && (
@@ -112,7 +118,7 @@ export default async function AdminPage() {
               </h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 opacity-60">
                 {inactiveSections.map((section) => (
-                  <SectionCard key={section.id} section={section} />
+                  <SectionCard key={section.id} section={section} showEditButton={true} />
                 ))}
               </div>
             </div>

@@ -77,21 +77,26 @@ export async function isValidSectionCode(code: string): Promise<boolean> {
  * Create a new section
  */
 export async function createSection(data: {
+  id?: string;
   code: string;
   name: string;
   description?: string;
   instructor?: string;
   ta?: string;
+  active?: boolean;
+  createdBy?: string;
 }): Promise<Section> {
   const result = await db
     .insert(sections)
     .values({
+      id: data.id,
       code: data.code.toLowerCase(),
       name: data.name,
       description: data.description,
       instructor: data.instructor,
       ta: data.ta,
-      active: true,
+      active: data.active ?? true,
+      createdBy: data.createdBy,
     })
     .returning();
 
@@ -114,7 +119,10 @@ export async function updateSection(
 ): Promise<Section | null> {
   const result = await db
     .update(sections)
-    .set(data)
+    .set({
+      ...data,
+      updatedAt: new Date(),
+    })
     .where(eq(sections.id, id))
     .returning();
 
@@ -122,27 +130,15 @@ export async function updateSection(
 }
 
 /**
- * Deactivate section
+ * Delete section (soft delete by setting active to false)
  */
 export async function deactivateSection(id: string): Promise<Section | null> {
   return updateSection(id, { active: false });
 }
 
 /**
- * Activate section
+ * Permanently delete section
  */
-export async function activateSection(id: string): Promise<Section | null> {
-  return updateSection(id, { active: true });
-}
-
-/**
- * Delete section (only if no profiles are associated)
- */
-export async function deleteSection(id: string): Promise<boolean> {
-  const result = await db
-    .delete(sections)
-    .where(eq(sections.id, id))
-    .returning();
-
-  return result.length > 0;
+export async function deleteSection(id: string): Promise<void> {
+  await db.delete(sections).where(eq(sections.id, id));
 }

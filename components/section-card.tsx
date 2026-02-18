@@ -1,17 +1,19 @@
 'use client';
 
 import { useState } from 'react';
-import { Copy, Check, ExternalLink, Users, Calendar, UserCheck } from 'lucide-react';
+import { Copy, Check, ExternalLink, Users, Calendar, UserCheck, Edit } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import type { Section } from '@/lib/db/schema';
 import { toast } from 'sonner';
+import Link from 'next/link';
 
 interface SectionCardProps {
   section: Section;
+  showEditButton?: boolean;
 }
 
-export function SectionCard({ section }: SectionCardProps) {
+export function SectionCard({ section, showEditButton = false }: SectionCardProps) {
   const [copied, setCopied] = useState(false);
   
   const joinUrl = `${typeof window !== 'undefined' ? window.location.origin : ''}/join/${section.code}`;
@@ -31,14 +33,23 @@ export function SectionCard({ section }: SectionCardProps) {
     <Card className="hover:shadow-lg transition-shadow bg-white/80 backdrop-blur">
       <CardHeader>
         <div className="flex items-start justify-between">
-          <div>
+          <div className="flex-1">
             <CardTitle className="text-xl">{section.name}</CardTitle>
             <CardDescription className="mt-1">
               Section Code: <code className="bg-muted px-2 py-0.5 rounded text-xs">{section.code}</code>
             </CardDescription>
           </div>
-          <div className="bg-primary/10 p-2 rounded-full">
-            <Users className="h-5 w-5 text-primary" />
+          <div className="flex items-center gap-2">
+            {showEditButton && (
+              <Link href={`/admin/sections/${section.id}/edit`}>
+                <Button variant="ghost" size="icon" title="Edit section">
+                  <Edit className="h-4 w-4" />
+                </Button>
+              </Link>
+            )}
+            <div className="bg-primary/10 p-2 rounded-full">
+              <Users className="h-5 w-5 text-primary" />
+            </div>
           </div>
         </div>
       </CardHeader>
@@ -60,6 +71,11 @@ export function SectionCard({ section }: SectionCardProps) {
           {section.ta && (
             <div className="flex items-center gap-2 text-muted-foreground ml-6">
               <span>TA: {section.ta}</span>
+            </div>
+          )}
+          {!section.active && (
+            <div className="text-orange-600 font-medium text-sm">
+              ⚠️ Inactive
             </div>
           )}
         </div>
