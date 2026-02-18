@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { AuthForm } from '@/components/auth-form';
+import { AdminAuthForm } from '@/components/admin-auth-form';
 import { Shield, Users, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -24,7 +24,7 @@ export default function SignInPage() {
             </div>
           </CardHeader>
           <CardContent>
-            <AuthForm />
+            <AdminAuthForm />
           </CardContent>
         </Card>
 
