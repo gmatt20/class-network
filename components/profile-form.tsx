@@ -79,9 +79,10 @@ export function ProfileForm({ sectionId, onSuccess }: ProfileFormProps) {
       reset();
       setInterests([]);
       onSuccess?.();
-    } catch (error) {
-      toast.error("Failed to save profile. Please try again.");
-      console.error(error);
+    } catch (error: any) {
+      // Explicitly cast to 'any' for the log
+      toast.error(error.message || "Failed to save profile.");
+      console.error("Database Error:", error);
     } finally {
       setIsSubmitting(false);
     }
