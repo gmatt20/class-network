@@ -87,7 +87,7 @@ export function AuthButton() {
 
   if (!user) {
     return (
-      <Link href="/directory">
+      <Link href="/signin">
         <Button variant="default" size="sm">
           <LogIn className="mr-2 h-4 w-4" />
           Sign In

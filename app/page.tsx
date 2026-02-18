@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Users, Code2, Shield } from "lucide-react";
+import { Users, Code2, Shield, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { checkIsAdminOrInstructor } from "@/lib/auth-helpers";
 
@@ -34,14 +34,35 @@ export default async function Home() {
               </Button>
             </Link>
           ) : (
-            <Link href="/sections">
+            <Link href="/signin">
               <Button size="lg" variant="outline">
-                <Code2 className="mr-2 h-5 w-5" />
-                Section Codes
+                <Shield className="mr-2 h-5 w-5" />
+                Admin Sign In
               </Button>
             </Link>
           )}
         </div>
+
+        {/* Student Join Section */}
+        {!isAdmin && (
+          <div className="pt-8">
+            <div className="bg-white/50 backdrop-blur rounded-lg p-6 border border-primary/10">
+              <div className="flex items-center justify-center gap-2 mb-3">
+                <Code2 className="h-5 w-5 text-primary" />
+                <h3 className="font-semibold text-lg">Students</h3>
+              </div>
+              <p className="text-sm text-muted-foreground mb-4">
+                Use your section-specific join link provided by your instructor
+              </p>
+              <Link href="/sections">
+                <Button variant="outline" size="sm">
+                  View Section Codes
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
+            </div>
+          </div>
+        )}
 
         <div className="grid md:grid-cols-3 gap-6 mt-12 text-left">
           <div className="space-y-2 p-6 rounded-lg bg-white/50 backdrop-blur">
