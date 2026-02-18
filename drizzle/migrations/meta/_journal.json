@@ -15,6 +15,13 @@
       "when": 1771385661312,
       "tag": "0001_violet_clint_barton",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1771386494421,
+      "tag": "0002_furry_power_pack",
+      "breakpoints": true
     }
   ]
 }

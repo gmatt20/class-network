@@ -1,8 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { Users, Code2 } from "lucide-react";
+import { Users, Code2, Shield } from "lucide-react";
 import Link from "next/link";
+import { checkIsAdminOrInstructor } from "@/lib/auth-helpers";
 
-export default function Home() {
+export default async function Home() {
+  const isAdmin = await checkIsAdminOrInstructor();
+
   return (
     <div className="min-h-screen flex items-center justify-center p-6 bg-gradient-to-br from-purple-50 to-blue-50">
       <div className="text-center space-y-8 max-w-2xl">
@@ -23,12 +26,21 @@ export default function Home() {
               View Directory
             </Button>
           </Link>
-          <Link href="/sections">
-            <Button size="lg" variant="outline">
-              <Code2 className="mr-2 h-5 w-5" />
-              Section Codes
-            </Button>
-          </Link>
+          {isAdmin ? (
+            <Link href="/admin">
+              <Button size="lg" variant="outline">
+                <Shield className="mr-2 h-5 w-5" />
+                Admin Dashboard
+              </Button>
+            </Link>
+          ) : (
+            <Link href="/sections">
+              <Button size="lg" variant="outline">
+                <Code2 className="mr-2 h-5 w-5" />
+                Section Codes
+              </Button>
+            </Link>
+          )}
         </div>
 
         <div className="grid md:grid-cols-3 gap-6 mt-12 text-left">

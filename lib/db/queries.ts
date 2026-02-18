@@ -257,7 +257,7 @@ export async function getProfileCompletion(userId: string): Promise<number> {
   if (profile.fullName && profile.fullName.length > 0) score++;
   if (profile.linkedinUrl && profile.linkedinUrl.length > 0) score++;
   if (profile.interests && profile.interests.length > 0) score++;
-  if (profile.sectionId && profile.sectionId.length > 0) score++;
+  if (profile.sectionCode && profile.sectionCode.length > 0) score++;
 
   return Math.round((score / totalFields) * 100);
 }
