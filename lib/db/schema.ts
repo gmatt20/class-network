@@ -1,5 +1,46 @@
-import { pgTable, text, timestamp, uuid, index } from 'drizzle-orm/pg-core';
+import { pgTable, text, timestamp, uuid, index, boolean } from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
+
+// ================================================
+// SECTIONS TABLE
+// ================================================
+
+export const sections = pgTable(
+  'sections',
+  {
+    // UUID primary key
+    id: uuid('id').primaryKey().defaultRandom(),
+    
+    // Section code (e.g., "section-a", "fall-2024-mwf-10am")
+    code: text('code').notNull().unique(),
+    
+    // Display name
+    name: text('name').notNull(),
+    
+    // Optional description (schedule, etc.)
+    description: text('description'),
+    
+    // Staff information
+    instructor: text('instructor'),
+    ta: text('ta'),
+    
+    // Active status
+    active: boolean('active').notNull().default(true),
+    
+    // Timestamps
+    createdAt: timestamp('created_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => ({
+    // Indexes for performance
+    codeIdx: index('idx_sections_code').on(table.code),
+    activeIdx: index('idx_sections_active').on(table.active),
+  })
+);
 
 // ================================================
 // PROFILES TABLE
@@ -19,8 +60,10 @@ export const profiles = pgTable(
     // User interests (array of text)
     interests: text('interests').array().default(sql`'{}'::text[]`).notNull(),
     
-    // Section and role
-    sectionId: text('section_id').notNull(),
+    // Section - now references sections table by code
+    sectionCode: text('section_code').notNull(),
+    
+    // Role
     role: text('role').notNull().default('student').$type<'instructor' | 'ta' | 'student'>(),
     
     // Optional avatar
@@ -36,10 +79,10 @@ export const profiles = pgTable(
   },
   (table) => ({
     // Indexes for performance
-    sectionIdIdx: index('idx_profiles_section_id').on(table.sectionId),
+    sectionCodeIdx: index('idx_profiles_section_code').on(table.sectionCode),
     roleIdx: index('idx_profiles_role').on(table.role),
     fullNameIdx: index('idx_profiles_full_name').on(table.fullName),
-    roleSectionIdx: index('idx_profiles_role_section').on(table.role, table.sectionId),
+    roleSectionIdx: index('idx_profiles_role_section').on(table.role, table.sectionCode),
     avatarUrlIdx: index('idx_profiles_avatar_url').on(table.avatarUrl),
   })
 );
@@ -47,6 +90,9 @@ export const profiles = pgTable(
 // ================================================
 // TYPE EXPORTS
 // ================================================
+
+export type Section = typeof sections.$inferSelect;
+export type NewSection = typeof sections.$inferInsert;
 
 export type Profile = typeof profiles.$inferSelect;
 export type NewProfile = typeof profiles.$inferInsert;
@@ -63,7 +109,7 @@ export type ProfileWithStats = Profile & {
 };
 
 export type SectionStats = {
-  sectionId: string;
+  sectionCode: string;
   totalProfiles: number;
   studentCount: number;
   instructorCount: number;
@@ -74,3 +120,4 @@ export type PopularInterest = {
   interest: string;
   count: number;
 };
+

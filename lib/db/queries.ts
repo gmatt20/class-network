@@ -37,13 +37,13 @@ export async function getProfileById(userId: string): Promise<Profile | null> {
 }
 
 /**
- * Get profiles by section
+ * Get profiles by section code
  */
-export async function getProfilesBySection(sectionId: string): Promise<Profile[]> {
+export async function getProfilesBySection(sectionCode: string): Promise<Profile[]> {
   return db
     .select()
     .from(profiles)
-    .where(eq(profiles.sectionId, sectionId))
+    .where(eq(profiles.sectionCode, sectionCode))
     .orderBy(
       sql`CASE ${profiles.role}
         WHEN 'instructor' THEN 1
@@ -112,7 +112,7 @@ export async function upsertProfile(data: {
   fullName: string;
   linkedinUrl: string;
   interests: string[];
-  sectionId: string;
+  sectionCode: string;
   role?: 'instructor' | 'ta' | 'student';
   avatarUrl?: string;
 }): Promise<Profile> {
@@ -123,7 +123,7 @@ export async function upsertProfile(data: {
       fullName: data.fullName,
       linkedinUrl: data.linkedinUrl,
       interests: data.interests,
-      sectionId: data.sectionId,
+      sectionCode: data.sectionCode,
       role: data.role || 'student',
       avatarUrl: data.avatarUrl,
     })
@@ -133,7 +133,7 @@ export async function upsertProfile(data: {
         fullName: data.fullName,
         linkedinUrl: data.linkedinUrl,
         interests: data.interests,
-        sectionId: data.sectionId,
+        sectionCode: data.sectionCode,
         avatarUrl: data.avatarUrl,
         updatedAt: sql`NOW()`,
       },
@@ -152,7 +152,7 @@ export async function updateProfile(
     fullName: string;
     linkedinUrl: string;
     interests: string[];
-    sectionId: string;
+    sectionCode: string;
     avatarUrl: string;
   }>
 ): Promise<Profile | null> {
@@ -190,18 +190,18 @@ export async function deleteProfile(userId: string): Promise<boolean> {
 export async function getSectionStats(): Promise<SectionStats[]> {
   const results = await db
     .select({
-      sectionId: profiles.sectionId,
+      sectionCode: profiles.sectionCode,
       totalProfiles: count(),
       studentCount: sql<number>`COUNT(*) FILTER (WHERE ${profiles.role} = 'student')`,
       instructorCount: sql<number>`COUNT(*) FILTER (WHERE ${profiles.role} = 'instructor')`,
       taCount: sql<number>`COUNT(*) FILTER (WHERE ${profiles.role} = 'ta')`,
     })
     .from(profiles)
-    .groupBy(profiles.sectionId)
-    .orderBy(asc(profiles.sectionId));
+    .groupBy(profiles.sectionCode)
+    .orderBy(asc(profiles.sectionCode));
 
   return results.map(r => ({
-    sectionId: r.sectionId,
+    sectionCode: r.sectionCode,
     totalProfiles: Number(r.totalProfiles),
     studentCount: Number(r.studentCount),
     instructorCount: Number(r.instructorCount),

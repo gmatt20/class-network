@@ -8,6 +8,13 @@
       "when": 1771384639326,
       "tag": "0000_perpetual_avengers",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1771385661312,
+      "tag": "0001_violet_clint_barton",
+      "breakpoints": true
     }
   ]
 }
