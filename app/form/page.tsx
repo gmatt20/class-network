@@ -1,9 +1,5 @@
-import LinkedInsForm from "@/components/form";
+import { redirect } from 'next/navigation';
 
 export default function Form() {
-  return (
-    <div className="bg-background flex items-center justify-center h-full w-full">
-      <LinkedInsForm />
-    </div>
-  );
+  redirect('/join/default');
 }
